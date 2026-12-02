@@ -4,6 +4,8 @@ Turn a photo into a multicolor 3D-printable bookmark. Pick an image and size, cr
 
 Runs entirely in the browser. The build is a single self-contained HTML file.
 
+**Use it:** https://slopmonium.github.io/bookmark-press/
+
 ## Features
 
 - Bookmark size presets or custom width and height, plus base and image-layer thickness
@@ -21,6 +23,10 @@ npm run dev        # local dev server
 npm run build      # writes dist/index.html, a single file you can open offline
 npm run typecheck
 ```
+
+## Deploy
+
+Every push to `main` builds the app and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Printing
 

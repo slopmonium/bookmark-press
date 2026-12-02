@@ -7,6 +7,10 @@ Single-page React app (Vite + TypeScript + Tailwind + shadcn/ui) that turns a ph
 - `npm run dev`, `npm run build`, `npm run typecheck`
 - Verify changes by building and opening `dist/index.html` in a browser; check the full flow through to downloading a 3MF.
 
+## Deploy
+
+Pushes to `main` deploy `dist/` to GitHub Pages via `.github/workflows/pages.yml` (typecheck and build must pass). Live at https://slopmonium.github.io/bookmark-press/
+
 ## Layout
 
 - `src/App.tsx`: the five-step UI (Image & size, Crop, Colors, Shape, Preview & export) and the image pipeline wiring. `CropStage` isolates the cropper so dragging doesn't re-render the app.
