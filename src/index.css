@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layout: control rail on the left, a large working "stage" on the right; stacks on phones.
+   Palette: neutrals tinted toward a bookbinding-cloth teal; one accent. */
+@layer base {
+  :root {
+    --background: 200 22% 97%;
+    --foreground: 204 30% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 204 30% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 204 30% 11%;
+    --primary: 191 64% 26%;
+    --primary-foreground: 190 40% 97%;
+    --secondary: 198 18% 91%;
+    --secondary-foreground: 204 30% 14%;
+    --muted: 198 18% 93%;
+    --muted-foreground: 202 12% 40%;
+    --accent: 196 26% 90%;
+    --accent-foreground: 204 30% 12%;
+    --destructive: 2 70% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 199 18% 85%;
+    --input: 199 18% 80%;
+    --ring: 191 64% 30%;
+    --stage: 199 16% 90%;
+    --radius: 0.6rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background: 206 24% 7%;
+      --foreground: 196 20% 92%;
+      --card: 206 22% 10%;
+      --card-foreground: 196 20% 92%;
+      --popover: 206 22% 11%;
+      --popover-foreground: 196 20% 92%;
+      --primary: 186 52% 56%;
+      --primary-foreground: 206 30% 8%;
+      --secondary: 205 18% 16%;
+      --secondary-foreground: 196 20% 92%;
+      --muted: 205 18% 15%;
+      --muted-foreground: 200 10% 62%;
+      --accent: 205 18% 18%;
+      --accent-foreground: 196 20% 94%;
+      --destructive: 2 62% 52%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 205 16% 20%;
+      --input: 205 16% 26%;
+      --ring: 186 52% 56%;
+      --stage: 206 22% 12%;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background: 206 24% 7%;
+    --foreground: 196 20% 92%;
+    --card: 206 22% 10%;
+    --card-foreground: 196 20% 92%;
+    --popover: 206 22% 11%;
+    --popover-foreground: 196 20% 92%;
+    --primary: 186 52% 56%;
+    --primary-foreground: 206 30% 8%;
+    --secondary: 205 18% 16%;
+    --secondary-foreground: 196 20% 92%;
+    --muted: 205 18% 15%;
+    --muted-foreground: 200 10% 62%;
+    --accent: 205 18% 18%;
+    --accent-foreground: 196 20% 94%;
+    --destructive: 2 62% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 205 16% 20%;
+    --input: 205 16% 26%;
+    --ring: 186 52% 56%;
+    --stage: 206 22% 12%;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+.stage-dots {
+  background-color: hsl(var(--stage));
+  background-image: radial-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+input[type="color"].swatch { -webkit-appearance: none; appearance: none; padding: 0; border: none; background: none; cursor: pointer; }
+input[type="color"].swatch::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"].swatch::-webkit-color-swatch { border: 1px solid hsl(var(--border)); border-radius: 6px; }
+input[type="color"].swatch::-moz-color-swatch { border: 1px solid hsl(var(--border)); border-radius: 6px; }
